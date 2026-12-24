@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AK DIGITAL | Design Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <img src="images/AK Digital Luxury Branding Banner.png" alt="AK DIGITAL Logo">
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Collections</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="gallery-page">
+        <p class="section-tag">AK DIGITAL COLLECTIONS</p>
+        <h1 id="galleryTitle">Our Designs</h1>
+        <p class="gallery-description">
+            Explore our creative designs and choose your favourite.
+        </p>
+
+        <div class="design-grid" id="designGrid">
+            <div class="design-card">
+                <div class="design-art">
+                    <span>01</span>
+                    <h2>Your Design Here</h2>
+                    <p>Creative Collection</p>
+                </div>
+                <div class="design-info">
+                    <h3>Sample Design 01</h3>
+                    <p>Beautiful custom design by AK DIGITAL.</p>
+                    <button class="gold-btn" onclick="requestDesign('Sample Design 01')">
+                        I Want This Design
+                    </button>
+                </div>
+            </div>
+
+            <div class="design-card">
+                <div class="design-art">
+                    <span>02</span>
+                    <h2>Creative Moments</h2>
+                    <p>Designed With Love</p>
+                </div>
+                <div class="design-info">
+                    <h3>Sample Design 02</h3>
+                    <p>Beautiful custom design by AK DIGITAL.</p>
+                    <button class="gold-btn" onclick="requestDesign('Sample Design 02')">
+                        I Want This Design
+                    </button>
+                </div>
+            </div>
+
+            <div class="design-card">
+                <div class="design-art">
+                    <span>03</span>
+                    <h2>Special Memories</h2>
+                    <p>Premium Designs</p>
+                </div>
+                <div class="design-info">
+                    <h3>Sample Design 03</h3>
+                    <p>Beautiful custom design by AK DIGITAL.</p>
+                    <button class="gold-btn" onclick="requestDesign('Sample Design 03')">
+                        I Want This Design
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </section>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const category = params.get("category") || "all";
+
+        const categoryNames = {
+            photo: "Photo Frames",
+            flex: "Flex Designs",
+            calendar: "Calendar Designs",
+            moi: "Moi Covers",
+            all: "Our Designs"
+        };
+
+        document.getElementById("galleryTitle").textContent =
+            categoryNames[category] || "Our Designs";
+
+        function requestDesign(designName) {
+            const message = `Hello AK DIGITAL! I am interested in ${designName} from ${categoryNames[category] || "your collection"}. Please share more details.`;
+            const whatsappNumber = "91XXXXXXXXXX";
+            window.open(
+                `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+                "_blank"
+            );
+        }
+    </script>
+
+</body>
+</html>
