@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AK DIGITAL | Upload Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="upload-body">
+
+    <main class="upload-container">
+
+        <a href="dashboard.html" class="admin-back">← Back to Dashboard</a>
+
+        <div class="upload-heading">
+            <p class="dashboard-welcome">AK DIGITAL STUDIO</p>
+            <h1>Upload New Design</h1>
+            <p>Add a new creative design to your collection.</p>
+        </div>
+
+        <form id="designUploadForm" class="upload-form">
+
+            <div class="upload-field">
+                <label for="designImage">Design Image *</label>
+                <input type="file" id="designImage" accept="image/*" required>
+                <div id="imagePreview" class="image-preview">
+                    <span>Image preview will appear here</span>
+                </div>
+            </div>
+
+            <div class="upload-field">
+                <label for="mainCategory">Main Category *</label>
+                <select id="mainCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="photo">Photo Frames</option>
+                    <option value="flex">Flex</option>
+                    <option value="calendar">Calendars</option>
+                    <option value="moi">Moi Covers</option>
+                </select>
+            </div>
+
+            <div class="upload-field" id="subcategoryField">
+                <label for="subcategory">Subcategory *</label>
+                <select id="subcategory" required>
+                    <option value="">Select Subcategory</option>
+                </select>
+            </div>
+
+            <div class="upload-field">
+                <label for="designName">Design Name *</label>
+                <input type="text" id="designName"
+                    placeholder="Enter design name" required>
+            </div>
+
+            <div class="upload-field">
+                <label for="description">Description</label>
+                <textarea id="description"
+                    placeholder="Enter design description"></textarea>
+            </div>
+
+            <div class="upload-field">
+                <label for="price">Price (Optional)</label>
+                <input type="number" id="price"
+                    placeholder="Enter price" min="0" step="0.01">
+            </div>
+
+            <div class="upload-buttons">
+                <button type="reset" class="upload-reset">Clear Form</button>
+                <button type="submit" class="upload-submit">Upload Design →</button>
+            </div>
+
+            <p id="uploadMessage"></p>
+
+        </form>
+
+    </main>
+
+    <script>
+        const mainCategory = document.getElementById("mainCategory");
+        const subcategory = document.getElementById("subcategory");
+        const subcategoryField = document.getElementById("subcategoryField");
+        const designImage = document.getElementById("designImage");
+        const imagePreview = document.getElementById("imagePreview");
+
+        const subcategories = {
+            photo: ["Birthday", "Wedding", "Family", "Couple", "Other"],
+            flex: ["Birthday", "Wedding", "Opening Ceremony", "Events", "Other"],
+            calendar: ["Wall Calendar", "Table Calendar", "Photo Calendar", "Other"]
+        };
+
+        mainCategory.addEventListener("change", function () {
+            const selected = this.value;
+
+            subcategory.innerHTML =
+                '<option value="">Select Subcategory</option>';
+
+            if (selected === "moi") {
+                subcategoryField.style.display = "none";
+                subcategory.required = false;
+                return;
+            }
+
+            subcategoryField.style.display = "block";
+            subcategory.required = true;
+
+            (subcategories[selected] || []).forEach(function (item) {
+                const option = document.createElement("option");
+                option.value = item;
+                option.textContent = item;
+                subcategory.appendChild(option);
+            });
+        });
+
+        designImage.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (!file) {
+                imagePreview.innerHTML =
+                    "<span>Image preview will appear here</span>";
+                return;
+            }
+
+            const imageUrl = URL.createObjectURL(file);
+
+            imagePreview.innerHTML = "";
+            const img = document.createElement("img");
+            img.src = imageUrl;
+            img.alt = "Selected design preview";
+            img.style.maxWidth = "100%";
+            img.style.maxHeight = "250px";
+            img.style.objectFit = "contain";
+            imagePreview.appendChild(img);
+        });
+
+        document.getElementById("designUploadForm")
+            .addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                document.getElementById("uploadMessage").textContent =
+                    "Form ready! Backend connection is required to save this design.";
+            });
+    </script>
+
+</body>
+</html>
